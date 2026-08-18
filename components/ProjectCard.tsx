@@ -28,28 +28,30 @@ export function ProjectCard({ project }: { project: Project }) {
             ))}
           </ul>
         )}
-        <div className="flex gap-4 text-sm">
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[var(--color-accent)] underline-offset-4 hover:underline"
-            >
-              Código
-            </a>
-          )}
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[var(--color-accent)] underline-offset-4 hover:underline"
-            >
-              Demo
-            </a>
-          )}
-        </div>
+        {(project.repoUrl || project.demoUrl) && (
+          <div className="flex gap-4 text-sm">
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--color-accent)] underline-offset-4 hover:underline"
+              >
+                Código
+              </a>
+            )}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--color-accent)] underline-offset-4 hover:underline"
+              >
+                Demo
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
