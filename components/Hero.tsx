@@ -11,7 +11,7 @@ export function Hero() {
         Portfolio
       </span>
       <h1
-        className="text-5xl text-[var(--color-text)] sm:text-6xl"
+        className="text-5xl font-semibold text-[var(--color-text)] sm:text-6xl"
         style={{ fontFamily: "var(--font-display)" }}
       >
         David

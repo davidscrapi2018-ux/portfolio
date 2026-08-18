@@ -5,7 +5,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <div className="flex h-full flex-col justify-between gap-4 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
       <div className="flex flex-col gap-2">
         <h3
-          className="text-xl text-[var(--color-text)]"
+          className="text-xl font-semibold text-[var(--color-text)]"
           style={{ fontFamily: "var(--font-display)" }}
         >
           {project.title}

@@ -10,7 +10,7 @@ export function ProjectsGrid() {
   return (
     <section id="proyectos" className="flex flex-col gap-8 py-20">
       <h2
-        className="text-3xl text-[var(--color-text)]"
+        className="text-3xl font-semibold text-[var(--color-text)]"
         style={{ fontFamily: "var(--font-display)" }}
       >
         Proyectos

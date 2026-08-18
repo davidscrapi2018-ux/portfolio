@@ -5,7 +5,7 @@ export function Contact() {
       className="flex flex-col gap-4 border-t border-[var(--color-border)] py-20"
     >
       <h2
-        className="text-3xl text-[var(--color-text)]"
+        className="text-3xl font-semibold text-[var(--color-text)]"
         style={{ fontFamily: "var(--font-display)" }}
       >
         Contacto
