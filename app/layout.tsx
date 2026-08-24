@@ -1,23 +1,11 @@
 import type { Metadata } from "next";
-import { Fraunces, Work_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["600"],
-});
-
-const workSans = Work_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400"],
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
@@ -32,11 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body
-        className={`${fraunces.variable} ${workSans.variable} ${plexMono.variable}`}
-      >
-        {children}
-      </body>
+      <body className={fraunces.variable}>{children}</body>
     </html>
   );
 }
