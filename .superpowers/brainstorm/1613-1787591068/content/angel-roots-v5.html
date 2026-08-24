@@ -1,0 +1,85 @@
+<h2>Raíces más finas, menos líneas, más realistas</h2>
+<p class="subtitle">Bajé el grosor máximo, quité las raicillas decorativas y le di a cada raíz un recorrido irregular (no un arco perfecto) para que se sienta más como una raíz real abriéndose paso.</p>
+
+<style>
+  .stage { position: relative; width: 100%; aspect-ratio: 16/9; background: #030303; overflow: hidden; border-radius: 6px; }
+  .art { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); max-width: 720px; width: 55%; height: auto; display: block; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .r { fill: none; stroke: #bfe0ff; stroke-linecap: round; }
+  .near { stroke-width: 3; filter: drop-shadow(0 0 2px #bfe0ff) drop-shadow(0 0 5px #6fa8dc); animation-name: pulseNear; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .far  { stroke-width: 1.2; filter: drop-shadow(0 0 1px #bfe0ff) drop-shadow(0 0 3px #6fa8dc); animation-name: pulseFar; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+
+  @keyframes pulseNear { 0%,100% { stroke-width: 2.6; opacity:.6; } 50% { stroke-width: 4.4; opacity:1; filter: drop-shadow(0 0 6px #eaf6ff) drop-shadow(0 0 14px #6fa8dc);} }
+  @keyframes pulseFar  { 0%,100% { stroke-width: 1; opacity:.5; } 50% { stroke-width: 1.9; opacity:1; filter: drop-shadow(0 0 3px #eaf6ff) drop-shadow(0 0 8px #6fa8dc);} }
+
+  .p1 { animation-duration: 3.1s; animation-delay: 0.0s; }
+  .p2 { animation-duration: 3.6s; animation-delay: 0.4s; }
+  .p3 { animation-duration: 2.8s; animation-delay: 0.8s; }
+  .p4 { animation-duration: 4.0s; animation-delay: 1.2s; }
+  .p5 { animation-duration: 3.3s; animation-delay: 1.6s; }
+  .p6 { animation-duration: 2.6s; animation-delay: 2.0s; }
+  .p7 { animation-duration: 3.8s; animation-delay: 2.4s; }
+  .p8 { animation-duration: 3.0s; animation-delay: 2.8s; }
+
+  .center-name { position: absolute; left: 50%; top: 63%; transform: translate(-50%, -50%); color: #dceeff; font-family: serif; font-size: 1.8rem; text-shadow: 0 0 8px #dceeff, 0 0 20px #6fa8dc; animation: nameGlow 3.4s ease-in-out infinite; cursor: pointer; z-index: 2; }
+  @keyframes nameGlow { 0%,100% { text-shadow: 0 0 6px #dceeff, 0 0 14px #6fa8dc; } 50% { text-shadow: 0 0 14px #eaf6ff, 0 0 34px #6fa8dc; } }
+
+  .card { position: absolute; width: 14%; text-decoration: none; display: block; border: 1px solid #555; border-radius: 6px; overflow: hidden; background: #141824cc; backdrop-filter: blur(2px); }
+  .card .bar { display:flex; gap:4px; padding:3px 5px; background:#1c2130; }
+  .card .dot { width:5px; height:5px; border-radius:50%; display:inline-block; }
+  .card .shot { height:40px; display:flex; align-items:center; justify-content:center; color:#f0d0e0; font-size:9px; font-family:sans-serif; }
+  .card .label { padding:4px 6px; color:#e4e7ec; font-size:10px; font-family:monospace; }
+</style>
+
+<div class="mockup">
+  <div class="mockup-header">4 raíces, cada una con recorrido irregular y afinándose</div>
+  <div class="mockup-body" style="padding:0;">
+    <div class="stage">
+      <img class="art" src="/files/angel-bg.png" alt="ilustración">
+
+      <svg viewBox="0 0 1000 700">
+        <path class="r near p1" d="M500,440 C 525,415 505,395 535,375 C 555,360 540,340 565,325"/>
+        <path class="r far p2"  d="M565,325 C 590,310 605,295 630,280 C 655,265 680,255 715,235"/>
+
+        <path class="r near p3" d="M500,440 C 475,415 495,395 465,375 C 445,360 460,340 435,325"/>
+        <path class="r far p4"  d="M435,325 C 410,310 395,295 370,280 C 345,265 320,255 285,235"/>
+
+        <path class="r near p5" d="M500,440 C 525,465 505,485 535,505 C 555,520 540,540 565,555"/>
+        <path class="r far p6"  d="M565,555 C 590,570 605,585 630,600 C 655,615 680,622 715,635"/>
+
+        <path class="r near p7" d="M500,440 C 475,465 495,485 465,505 C 445,520 460,540 435,555"/>
+        <path class="r far p8"  d="M435,555 C 410,570 395,585 370,600 C 345,615 320,622 285,635"/>
+      </svg>
+
+      <div class="center-name">David</div>
+
+      <a class="card" style="left:76%; top:34%;" href="#">
+        <div class="bar"><span class="dot" style="background:#e05555"></span><span class="dot" style="background:#e0c455"></span><span class="dot" style="background:#55e07a"></span></div>
+        <div class="shot" style="background:linear-gradient(135deg,#3a2540,#8a4a6a);">mixy-blink.vercel.app</div>
+        <div class="label">Mixy Blink</div>
+      </a>
+      <a class="card" style="left:10%; top:34%;" href="#">
+        <div class="bar"><span class="dot" style="background:#e05555"></span><span class="dot" style="background:#e0c455"></span><span class="dot" style="background:#55e07a"></span></div>
+        <div class="shot" style="background:linear-gradient(135deg,#254a3a,#4a8a6a);">otro-proyecto.app</div>
+        <div class="label">Otro proyecto</div>
+      </a>
+      <div class="card" style="left:76%; top:86%; border-style:dashed; text-align:center; padding:12px 4px; color:#8b93a7; font-size:10px; font-family:monospace;">Próximamente</div>
+      <div class="card" style="left:10%; top:86%; border-style:dashed; text-align:center; padding:12px 4px; color:#8b93a7; font-size:10px; font-family:monospace;">Próximamente</div>
+    </div>
+  </div>
+  <div class="card-body">
+    <p>4 raíces (una por proyecto) en vez de 4 troncos ramificados en 3 partes — 8 segmentos en total en vez de 12, y el grosor máximo bajó de 8px a 4.4px cerca del centro, terminando en apenas ~1-2px en la punta. El trazo ya no es un arco liso: tiene pequeños quiebres de dirección para que parezca que la raíz fue buscando su camino, no dibujada con regla.</p>
+  </div>
+</div>
+
+<div class="options" style="margin-top:24px;">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>Así, mucho mejor</h3><p>Listo para construirlo</p></div>
+  </div>
+  <div class="option" data-choice="more_irregular" onclick="toggleSelect(this)">
+    <div class="letter">✎</div>
+    <div class="content"><h3>Aún más irregulares</h3><p>Quiero que se vean todavía menos "dibujadas"</p></div>
+  </div>
+</div>

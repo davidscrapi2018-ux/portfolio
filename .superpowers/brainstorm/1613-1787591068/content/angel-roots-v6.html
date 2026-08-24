@@ -1,0 +1,85 @@
+<h2>Raíces que llegan hasta la tarjeta (conectadas de verdad)</h2>
+<p class="subtitle">Antes las raíces terminaban antes de llegar a la tarjeta, dejando un hueco. Ahora la punta entra justo por debajo del borde de la tarjeta, como si saliera de ella.</p>
+
+<style>
+  .stage { position: relative; width: 100%; aspect-ratio: 16/9; background: #030303; overflow: hidden; border-radius: 6px; }
+  .art { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); max-width: 720px; width: 55%; height: auto; display: block; }
+  .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .r { fill: none; stroke: #bfe0ff; stroke-linecap: round; }
+  .near { stroke-width: 3; filter: drop-shadow(0 0 2px #bfe0ff) drop-shadow(0 0 5px #6fa8dc); animation-name: pulseNear; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .far  { stroke-width: 1.2; filter: drop-shadow(0 0 1px #bfe0ff) drop-shadow(0 0 3px #6fa8dc); animation-name: pulseFar; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+
+  @keyframes pulseNear { 0%,100% { stroke-width: 2.6; opacity:.6; } 50% { stroke-width: 4.4; opacity:1; filter: drop-shadow(0 0 6px #eaf6ff) drop-shadow(0 0 14px #6fa8dc);} }
+  @keyframes pulseFar  { 0%,100% { stroke-width: 1; opacity:.5; } 50% { stroke-width: 1.9; opacity:1; filter: drop-shadow(0 0 3px #eaf6ff) drop-shadow(0 0 8px #6fa8dc);} }
+
+  .p1 { animation-duration: 3.1s; animation-delay: 0.0s; }
+  .p2 { animation-duration: 3.6s; animation-delay: 0.4s; }
+  .p3 { animation-duration: 2.8s; animation-delay: 0.8s; }
+  .p4 { animation-duration: 4.0s; animation-delay: 1.2s; }
+  .p5 { animation-duration: 3.3s; animation-delay: 1.6s; }
+  .p6 { animation-duration: 2.6s; animation-delay: 2.0s; }
+  .p7 { animation-duration: 3.8s; animation-delay: 2.4s; }
+  .p8 { animation-duration: 3.0s; animation-delay: 2.8s; }
+
+  .center-name { position: absolute; left: 50%; top: 63%; transform: translate(-50%, -50%); color: #dceeff; font-family: serif; font-size: 1.8rem; text-shadow: 0 0 8px #dceeff, 0 0 20px #6fa8dc; animation: nameGlow 3.4s ease-in-out infinite; cursor: pointer; z-index: 2; }
+  @keyframes nameGlow { 0%,100% { text-shadow: 0 0 6px #dceeff, 0 0 14px #6fa8dc; } 50% { text-shadow: 0 0 14px #eaf6ff, 0 0 34px #6fa8dc; } }
+
+  .card { position: absolute; width: 14%; text-decoration: none; display: block; border: 1px solid #555; border-radius: 6px; overflow: hidden; background: #141824cc; backdrop-filter: blur(2px); z-index: 3; }
+  .card .bar { display:flex; gap:4px; padding:3px 5px; background:#1c2130; }
+  .card .dot { width:5px; height:5px; border-radius:50%; display:inline-block; }
+  .card .shot { height:40px; display:flex; align-items:center; justify-content:center; color:#f0d0e0; font-size:9px; font-family:sans-serif; }
+  .card .label { padding:4px 6px; color:#e4e7ec; font-size:10px; font-family:monospace; }
+</style>
+
+<div class="mockup">
+  <div class="mockup-header">Puntas metidas bajo el borde de cada tarjeta</div>
+  <div class="mockup-body" style="padding:0;">
+    <div class="stage">
+      <img class="art" src="/files/angel-bg.png" alt="ilustración">
+
+      <svg viewBox="0 0 1000 700">
+        <path class="r near p1" d="M500,440 C 525,415 505,395 535,375 C 555,360 540,340 565,325"/>
+        <path class="r far p2"  d="M565,325 C 590,310 605,295 630,285 C 660,272 700,268 768,270"/>
+
+        <path class="r near p3" d="M500,440 C 475,415 495,395 465,375 C 445,360 460,340 435,325"/>
+        <path class="r far p4"  d="M435,325 C 410,310 395,295 370,285 C 340,272 300,268 232,270"/>
+
+        <path class="r near p5" d="M500,440 C 525,465 505,485 535,505 C 555,520 540,540 565,555"/>
+        <path class="r far p6"  d="M565,555 C 590,570 605,585 630,596 C 660,610 700,615 768,632"/>
+
+        <path class="r near p7" d="M500,440 C 475,465 495,485 465,505 C 445,520 460,540 435,555"/>
+        <path class="r far p8"  d="M435,555 C 410,570 395,585 370,596 C 340,610 300,615 232,632"/>
+      </svg>
+
+      <div class="center-name">David</div>
+
+      <a class="card" style="left:76%; top:34%;" href="#">
+        <div class="bar"><span class="dot" style="background:#e05555"></span><span class="dot" style="background:#e0c455"></span><span class="dot" style="background:#55e07a"></span></div>
+        <div class="shot" style="background:linear-gradient(135deg,#3a2540,#8a4a6a);">mixy-blink.vercel.app</div>
+        <div class="label">Mixy Blink</div>
+      </a>
+      <a class="card" style="left:10%; top:34%;" href="#">
+        <div class="bar"><span class="dot" style="background:#e05555"></span><span class="dot" style="background:#e0c455"></span><span class="dot" style="background:#55e07a"></span></div>
+        <div class="shot" style="background:linear-gradient(135deg,#254a3a,#4a8a6a);">otro-proyecto.app</div>
+        <div class="label">Otro proyecto</div>
+      </a>
+      <div class="card" style="left:76%; top:86%; border-style:dashed; text-align:center; padding:12px 4px; color:#8b93a7; font-size:10px; font-family:monospace;">Próximamente</div>
+      <div class="card" style="left:10%; top:86%; border-style:dashed; text-align:center; padding:12px 4px; color:#8b93a7; font-size:10px; font-family:monospace;">Próximamente</div>
+    </div>
+  </div>
+  <div class="card-body">
+    <p>Recalculé las puntas para que lleguen exactamente al borde de cada tarjeta (y se metan un poco por debajo, tapadas por la tarjeta) en vez de quedarse cortas. Ahora se ve como si la raíz saliera de la tarjeta, no como si apuntara hacia ella desde lejos.</p>
+  </div>
+</div>
+
+<div class="options" style="margin-top:24px;">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>Ahora sí, conectado</h3><p>Listo para construirlo de verdad</p></div>
+  </div>
+  <div class="option" data-choice="adjust" onclick="toggleSelect(this)">
+    <div class="letter">✎</div>
+    <div class="content"><h3>Ajustar algo más</h3><p>Lo comento en la terminal</p></div>
+  </div>
+</div>

@@ -1,0 +1,121 @@
+<h2>Tarjetas con marco eléctrico irregular, en azul</h2>
+<p class="subtitle">En vez del borde recto tipo ventana de navegador, cada tarjeta tiene un marco de líneas quebradas y brillantes, como en tu referencia, pero en el azul pálido del resto del sitio.</p>
+
+<style>
+  .stage { position: relative; width: 100%; aspect-ratio: 16/9; background: #030303; overflow: hidden; border-radius: 6px; }
+  .art { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); max-width: 720px; width: 55%; height: auto; display: block; }
+  .stage svg.roots { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .r { fill: none; stroke: #bfe0ff; stroke-linecap: round; }
+  .near { stroke-width: 3; filter: drop-shadow(0 0 2px #bfe0ff) drop-shadow(0 0 5px #6fa8dc); animation-name: pulseNear; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .far  { stroke-width: 1.2; filter: drop-shadow(0 0 1px #bfe0ff) drop-shadow(0 0 3px #6fa8dc); animation-name: pulseFar; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  @keyframes pulseNear { 0%,100% { stroke-width: 2.6; opacity:.6; } 50% { stroke-width: 4.4; opacity:1; filter: drop-shadow(0 0 6px #eaf6ff) drop-shadow(0 0 14px #6fa8dc);} }
+  @keyframes pulseFar  { 0%,100% { stroke-width: 1; opacity:.5; } 50% { stroke-width: 1.9; opacity:1; filter: drop-shadow(0 0 3px #eaf6ff) drop-shadow(0 0 8px #6fa8dc);} }
+  .p1 { animation-duration: 3.1s; animation-delay: 0.0s; } .p2 { animation-duration: 3.6s; animation-delay: 0.4s; }
+  .p3 { animation-duration: 2.8s; animation-delay: 0.8s; } .p4 { animation-duration: 4.0s; animation-delay: 1.2s; }
+  .p5 { animation-duration: 3.3s; animation-delay: 1.6s; } .p6 { animation-duration: 2.6s; animation-delay: 2.0s; }
+  .p7 { animation-duration: 3.8s; animation-delay: 2.4s; } .p8 { animation-duration: 3.0s; animation-delay: 2.8s; }
+
+  .center-name { position: absolute; left: 50%; top: 63%; transform: translate(-50%, -50%); color: #dceeff; font-family: serif; font-size: 1.8rem; text-shadow: 0 0 8px #dceeff, 0 0 20px #6fa8dc; animation: nameGlow 3.4s ease-in-out infinite; cursor: pointer; z-index: 2; }
+  @keyframes nameGlow { 0%,100% { text-shadow: 0 0 6px #dceeff, 0 0 14px #6fa8dc; } 50% { text-shadow: 0 0 14px #eaf6ff, 0 0 34px #6fa8dc; } }
+
+  .card { position: absolute; width: 15%; text-decoration: none; display: block; z-index: 3; }
+  .frame { position: absolute; inset: -10px; overflow: visible; }
+  .frame path {
+    fill: none; stroke: #bfe0ff; stroke-width: 2; stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px #bfe0ff) drop-shadow(0 0 8px #6fa8dc);
+    animation: frameFlicker 2.8s ease-in-out infinite;
+  }
+  .card.a .frame path { animation-delay: 0.2s; }
+  .card.b .frame path { animation-delay: 0.9s; }
+  .card.c .frame path { animation-delay: 1.6s; animation-duration: 2.3s; opacity: .8; }
+  .card.d .frame path { animation-delay: 2.1s; animation-duration: 2.3s; opacity: .8; }
+  @keyframes frameFlicker { 0%,100% { stroke-width: 1.6; filter: drop-shadow(0 0 2px #bfe0ff) drop-shadow(0 0 5px #6fa8dc);} 50% { stroke-width: 2.4; filter: drop-shadow(0 0 6px #eaf6ff) drop-shadow(0 0 16px #6fa8dc);} }
+
+  .inner { position: relative; margin: 8px; border-radius: 2px; overflow: hidden; background: #0b0e14cc; }
+  .shot { height: 44px; display:flex; align-items:center; justify-content:center; color:#dceeff; font-size:9px; font-family:sans-serif; }
+  .label { padding:4px 6px; color:#dceeff; font-size:10px; font-family:monospace; text-align:center; }
+  .ph { position:relative; text-align:center; padding:16px 4px; color:#8b93a7; font-size:10px; font-family:monospace; margin: 8px; }
+</style>
+
+<div class="mockup">
+  <div class="mockup-header">Marco tipo rayo/eléctrico, azul, alrededor de cada tarjeta</div>
+  <div class="mockup-body" style="padding:0;">
+    <div class="stage">
+      <img class="art" src="/files/angel-bg.png" alt="ilustración">
+
+      <svg class="roots" viewBox="0 0 1000 700">
+        <path class="r near p1" d="M500,440 C 525,415 505,395 535,375 C 555,360 540,340 565,325"/>
+        <path class="r far p2"  d="M565,325 C 590,310 605,295 630,285 C 660,272 700,268 768,270"/>
+        <path class="r near p3" d="M500,440 C 475,415 495,395 465,375 C 445,360 460,340 435,325"/>
+        <path class="r far p4"  d="M435,325 C 410,310 395,295 370,285 C 340,272 300,268 232,270"/>
+        <path class="r near p5" d="M500,440 C 525,465 505,485 535,505 C 555,520 540,540 565,555"/>
+        <path class="r far p6"  d="M565,555 C 590,570 605,585 630,596 C 660,610 700,615 768,632"/>
+        <path class="r near p7" d="M500,440 C 475,465 495,485 465,505 C 445,520 460,540 435,555"/>
+        <path class="r far p8"  d="M435,555 C 410,570 395,585 370,596 C 340,610 300,615 232,632"/>
+      </svg>
+
+      <div class="center-name">David</div>
+
+      <a class="card a" style="left:76%; top:30%;" href="#">
+        <svg class="frame" viewBox="0 0 200 120" preserveAspectRatio="none">
+          <path d="M10,10 L26,4 L40,14 L56,5 L70,15 L86,4 L100,14 L116,5 L130,15 L146,4 L160,14 L176,5 L190,10
+                   L196,26 L184,40 L197,56 L184,70 L196,86 L184,100 L190,110
+                   L176,116 L160,106 L146,117 L130,105 L116,117 L100,105 L86,116 L70,106 L56,117 L40,105 L26,116 L10,110
+                   L4,100 L16,86 L3,70 L16,56 L4,40 L16,26 L10,10 Z"/>
+        </svg>
+        <div class="inner">
+          <div class="shot" style="background:linear-gradient(135deg,#3a2540,#8a4a6a);">mixy-blink.vercel.app</div>
+          <div class="label">Mixy Blink</div>
+        </div>
+      </a>
+
+      <a class="card b" style="left:9%; top:30%;" href="#">
+        <svg class="frame" viewBox="0 0 200 120" preserveAspectRatio="none">
+          <path d="M10,10 L26,4 L40,14 L56,5 L70,15 L86,4 L100,14 L116,5 L130,15 L146,4 L160,14 L176,5 L190,10
+                   L196,26 L184,40 L197,56 L184,70 L196,86 L184,100 L190,110
+                   L176,116 L160,106 L146,117 L130,105 L116,117 L100,105 L86,116 L70,106 L56,117 L40,105 L26,116 L10,110
+                   L4,100 L16,86 L3,70 L16,56 L4,40 L16,26 L10,10 Z"/>
+        </svg>
+        <div class="inner">
+          <div class="shot" style="background:linear-gradient(135deg,#254a3a,#4a8a6a);">otro-proyecto.app</div>
+          <div class="label">Otro proyecto</div>
+        </div>
+      </a>
+
+      <div class="card c" style="left:76%; top:82%;">
+        <svg class="frame" viewBox="0 0 200 120" preserveAspectRatio="none">
+          <path d="M10,10 L26,4 L40,14 L56,5 L70,15 L86,4 L100,14 L116,5 L130,15 L146,4 L160,14 L176,5 L190,10
+                   L196,26 L184,40 L197,56 L184,70 L196,86 L184,100 L190,110
+                   L176,116 L160,106 L146,117 L130,105 L116,117 L100,105 L86,116 L70,106 L56,117 L40,105 L26,116 L10,110
+                   L4,100 L16,86 L3,70 L16,56 L4,40 L16,26 L10,10 Z" opacity="0.55" stroke-dasharray="4 3"/>
+        </svg>
+        <div class="ph">Próximamente</div>
+      </div>
+
+      <div class="card d" style="left:9%; top:82%;">
+        <svg class="frame" viewBox="0 0 200 120" preserveAspectRatio="none">
+          <path d="M10,10 L26,4 L40,14 L56,5 L70,15 L86,4 L100,14 L116,5 L130,15 L146,4 L160,14 L176,5 L190,10
+                   L196,26 L184,40 L197,56 L184,70 L196,86 L184,100 L190,110
+                   L176,116 L160,106 L146,117 L130,105 L116,117 L100,105 L86,116 L70,106 L56,117 L40,105 L26,116 L10,110
+                   L4,100 L16,86 L3,70 L16,56 L4,40 L16,26 L10,10 Z" opacity="0.55" stroke-dasharray="4 3"/>
+        </svg>
+        <div class="ph">Próximamente</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <p>El marco es un trazado SVG irregular (no una imagen), así que puedo controlarlo por CSS: color azul pálido igual a las raíces, brillo con <code>drop-shadow</code>, y un parpadeo/flicker suave (no tan intenso como el pulso de las raíces, para no competir visualmente). Las tarjetas "Próximamente" usan el mismo marco pero punteado y algo más tenue.</p>
+  </div>
+</div>
+
+<div class="options" style="margin-top:24px;">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>Sí, este marco está bien</h3><p>Listo para construir todo el sitio</p></div>
+  </div>
+  <div class="option" data-choice="adjust" onclick="toggleSelect(this)">
+    <div class="letter">✎</div>
+    <div class="content"><h3>Ajustar algo más</h3><p>Lo comento en la terminal</p></div>
+  </div>
+</div>

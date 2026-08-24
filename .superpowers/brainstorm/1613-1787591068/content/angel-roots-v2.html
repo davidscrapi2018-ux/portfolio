@@ -1,0 +1,108 @@
+<h2>Raíces azules, desincronizadas, nombre azul pálido</h2>
+<p class="subtitle">Cada raíz palpita en su propio momento — ninguna coincide con otra — y el color pasó de blanco a un azul suave, casi blanquecino.</p>
+
+<style>
+  .bg-wrap { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; border-radius: 6px; }
+  .bg-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; animation: breathe 3.6s ease-in-out infinite; }
+  .bg-wrap .glow-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; mix-blend-mode: screen; filter: blur(6px) brightness(1.8); animation: glowPulse 3.6s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { filter: brightness(1) contrast(1.05); } 50% { filter: brightness(1.2) contrast(1.1); } }
+  @keyframes glowPulse { 0%,100% { opacity: 0.2; } 50% { opacity: 0.6; } }
+
+  .bg-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* Azul pálido, no intenso: base #bfe0ff, brillo hacia #eaf6ff */
+  .r { fill: none; stroke: #bfe0ff; stroke-linecap: round; }
+  .thick { stroke-width: 6; filter: drop-shadow(0 0 3px #bfe0ff) drop-shadow(0 0 8px #6fa8dc); animation-name: pulseThick; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .mid   { stroke-width: 3.5; filter: drop-shadow(0 0 2px #bfe0ff) drop-shadow(0 0 6px #6fa8dc); animation-name: pulseMid; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .thin  { stroke-width: 1.8; filter: drop-shadow(0 0 1.5px #bfe0ff) drop-shadow(0 0 4px #6fa8dc); animation-name: pulseThin; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+
+  @keyframes pulseThick { 0%,100% { stroke-width: 5.5; opacity:.65; } 50% { stroke-width: 8; opacity:1; filter: drop-shadow(0 0 8px #eaf6ff) drop-shadow(0 0 20px #6fa8dc);} }
+  @keyframes pulseMid   { 0%,100% { stroke-width: 3; opacity:.6; } 50% { stroke-width: 4.8; opacity:1; filter: drop-shadow(0 0 6px #eaf6ff) drop-shadow(0 0 14px #6fa8dc);} }
+  @keyframes pulseThin  { 0%,100% { stroke-width: 1.4; opacity:.55; } 50% { stroke-width: 2.3; opacity:1; filter: drop-shadow(0 0 4px #eaf6ff) drop-shadow(0 0 10px #6fa8dc);} }
+
+  /* 12 raíces, 12 duraciones/retrasos distintos: nunca laten a la vez */
+  .p1  { animation-duration: 3.1s; animation-delay: 0.0s; }
+  .p2  { animation-duration: 3.6s; animation-delay: 0.3s; }
+  .p3  { animation-duration: 2.8s; animation-delay: 0.6s; }
+  .p4  { animation-duration: 4.0s; animation-delay: 0.9s; }
+  .p5  { animation-duration: 3.3s; animation-delay: 1.2s; }
+  .p6  { animation-duration: 2.6s; animation-delay: 1.5s; }
+  .p7  { animation-duration: 3.8s; animation-delay: 1.8s; }
+  .p8  { animation-duration: 3.0s; animation-delay: 2.1s; }
+  .p9  { animation-duration: 3.5s; animation-delay: 2.4s; }
+  .p10 { animation-duration: 2.9s; animation-delay: 2.7s; }
+  .p11 { animation-duration: 3.7s; animation-delay: 3.0s; }
+  .p12 { animation-duration: 3.2s; animation-delay: 3.3s; }
+
+  .center-name {
+    position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);
+    color: #dceeff; font-family: serif; font-size: 2rem;
+    text-shadow: 0 0 8px #dceeff, 0 0 20px #6fa8dc;
+    animation: nameGlow 3.4s ease-in-out infinite;
+    cursor: pointer; z-index: 2;
+  }
+  @keyframes nameGlow { 0%,100% { text-shadow: 0 0 6px #dceeff, 0 0 14px #6fa8dc; } 50% { text-shadow: 0 0 14px #eaf6ff, 0 0 34px #6fa8dc; } }
+
+  .card { position: absolute; width: 15%; text-decoration: none; display: block; border: 1px solid #555; border-radius: 6px; overflow: hidden; background: #141824cc; backdrop-filter: blur(2px); }
+  .card .bar { display:flex; gap:4px; padding:3px 5px; background:#1c2130; }
+  .card .dot { width:5px; height:5px; border-radius:50%; display:inline-block; }
+  .card .shot { height:44px; display:flex; align-items:center; justify-content:center; color:#f0d0e0; font-size:9px; font-family:sans-serif; }
+  .card .label { padding:4px 6px; color:#e4e7ec; font-size:10px; font-family:monospace; }
+</style>
+
+<div class="mockup">
+  <div class="mockup-header">Raíces azul pálido, cada una con su propio ritmo</div>
+  <div class="mockup-body" style="padding:0;">
+    <div class="bg-wrap">
+      <img src="/files/angel-bg.png" alt="fondo">
+      <img class="glow-layer" src="/files/angel-bg.png" alt="">
+
+      <svg viewBox="0 0 1000 700">
+        <path class="r thick p1" d="M500,420 C 545,390 565,370 585,355"/>
+        <path class="r mid p2"   d="M585,355 C 615,335 635,320 655,308"/>
+        <path class="r thin p3"  d="M655,308 C 690,285 730,265 770,245"/>
+
+        <path class="r thick p4" d="M500,420 C 455,390 435,370 415,355"/>
+        <path class="r mid p5"   d="M415,355 C 385,335 365,320 345,308"/>
+        <path class="r thin p6"  d="M345,308 C 310,285 270,265 230,245"/>
+
+        <path class="r thick p7" d="M500,420 C 545,450 565,470 585,490"/>
+        <path class="r mid p8"   d="M585,490 C 615,515 635,530 655,550"/>
+        <path class="r thin p9"  d="M655,550 C 690,570 730,585 770,600"/>
+
+        <path class="r thick p10" d="M500,420 C 455,450 435,470 415,490"/>
+        <path class="r mid p11"   d="M415,490 C 385,515 365,530 345,550"/>
+        <path class="r thin p12"  d="M345,550 C 310,570 270,585 230,600"/>
+      </svg>
+
+      <div class="center-name">David</div>
+
+      <a class="card" style="left:74%; top:30%;" href="#">
+        <div class="bar"><span class="dot" style="background:#e05555"></span><span class="dot" style="background:#e0c455"></span><span class="dot" style="background:#55e07a"></span></div>
+        <div class="shot" style="background:linear-gradient(135deg,#3a2540,#8a4a6a);">mixy-blink.vercel.app</div>
+        <div class="label">Mixy Blink</div>
+      </a>
+      <a class="card" style="left:11%; top:30%;" href="#">
+        <div class="bar"><span class="dot" style="background:#e05555"></span><span class="dot" style="background:#e0c455"></span><span class="dot" style="background:#55e07a"></span></div>
+        <div class="shot" style="background:linear-gradient(135deg,#254a3a,#4a8a6a);">otro-proyecto.app</div>
+        <div class="label">Otro proyecto</div>
+      </a>
+      <div class="card" style="left:74%; top:78%; border-style:dashed; text-align:center; padding:14px 4px; color:#8b93a7; font-size:10px; font-family:monospace;">Próximamente</div>
+      <div class="card" style="left:11%; top:78%; border-style:dashed; text-align:center; padding:14px 4px; color:#8b93a7; font-size:10px; font-family:monospace;">Próximamente</div>
+    </div>
+  </div>
+  <div class="card-body">
+    <p>Cada una de las 12 raíces tiene su propia duración (2.6s–4.0s) y retraso, así que nunca laten en sincronía — se nota cada una como un pulso independiente. Color base <code>#bfe0ff</code> (azul muy pálido) que sube a <code>#eaf6ff</code> casi blanco en el pico del pulso. El nombre usa el mismo tono.</p>
+  </div>
+</div>
+
+<div class="options" style="margin-top:24px;">
+  <div class="option" data-choice="approve" onclick="toggleSelect(this)">
+    <div class="letter">✓</div>
+    <div class="content"><h3>Así está perfecto</h3><p>Color y ritmo de pulso correctos, listo para construir</p></div>
+  </div>
+  <div class="option" data-choice="adjust" onclick="toggleSelect(this)">
+    <div class="letter">✎</div>
+    <div class="content"><h3>Ajustar algo más</h3><p>Lo comento en la terminal</p></div>
+  </div>
+</div>
