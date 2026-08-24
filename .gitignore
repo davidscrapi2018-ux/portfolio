@@ -43,3 +43,6 @@ next-env.d.ts
 # superpowers scratch files / worktrees (not part of the shipped app)
 .superpowers/
 .claude/worktrees/
+
+.vercel
+.env*
