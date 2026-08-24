@@ -45,18 +45,23 @@ button:focus-visible {
     gap: 1.5rem;
     padding: 3rem 1rem;
   }
+  /* !important is required below: BackgroundArt, CenterName, and
+     ProjectWindow set position/transform/width via inline `style` (to
+     keep each component's mockup-derived numbers co-located), and an
+     inline style always outranks an external stylesheet rule at equal
+     specificity otherwise. */
   .scene .background-art,
   .scene .roots-layer {
-    display: none;
+    display: none !important;
   }
   .scene .center-name {
-    position: static;
-    transform: none;
+    position: static !important;
+    transform: none !important;
   }
   .scene .project-window {
-    position: static;
-    width: 100%;
-    max-width: 320px;
+    position: static !important;
+    width: 100% !important;
+    max-width: 320px !important;
   }
 }
 

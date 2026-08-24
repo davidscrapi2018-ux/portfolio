@@ -1,13 +1,5 @@
-import { Hero } from "@/components/Hero";
-import { ProjectsGrid } from "@/components/ProjectsGrid";
-import { Contact } from "@/components/Contact";
+import { Scene } from "@/components/Scene";
 
 export default function Home() {
-  return (
-    <main className="mx-auto flex max-w-5xl flex-col px-6">
-      <Hero />
-      <ProjectsGrid />
-      <Contact />
-    </main>
-  );
+  return <Scene />;
 }

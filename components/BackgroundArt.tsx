@@ -13,7 +13,6 @@ export function BackgroundArt() {
         maxWidth: "720px",
         width: "55%",
         height: "auto",
-        display: "block",
       }}
     />
   );
