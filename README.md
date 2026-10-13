@@ -11,18 +11,20 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Adding a project
+## Editar contenido
 
-Edit `data/projects.ts` and append an object to the `projects` array:
+Todo el contenido vive en `data/`:
 
-```ts
-{
-  title: "Project name",
-  description: "Short description.",
-  tags: ["Next.js", "TypeScript"],
-  repoUrl: "https://github.com/...",   // optional
-  demoUrl: "https://...",              // optional
-}
-```
+- `data/projects.ts` — proyectos (el más reciente primero): `title`, `year`, `description`, `tags`, `url`, `repoUrl?`.
+- `data/about.ts` — rol, bio, stack y "Ahora mismo".
+- `data/contact.ts` — email, redes y `cvUrl`.
 
-The projects grid always shows 6 slots — real projects fill in first, remaining slots show a "Próximamente" placeholder. Once there are more than 6 real projects, all of them render (no placeholders, nothing truncated).
+### Añadir el CV
+
+Copia el PDF a `public/` (p. ej. `public/cv-david-lozada.pdf`) y pon
+`cvUrl: "/cv-david-lozada.pdf"` en `data/contact.ts`. Mientras esté vacío,
+`/curriculum` muestra "Próximamente".
+
+### Cambiar el fondo
+
+Sustituye `public/lain.jpg` (se muestra en escala de grises con grano y scanlines).

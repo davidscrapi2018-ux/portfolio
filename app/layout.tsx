@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
-import { Fraunces } from "next/font/google";
+import { Space_Mono, Syncopate } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const syncopate = Syncopate({
   subsets: ["latin"],
+  weight: ["400", "700"],
   variable: "--font-display",
-  weight: ["400", "600"],
+});
+
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "David — Portfolio",
-  description: "Proyectos personales de David.",
+  title: {
+    default: "David Lozada — Técnico en Sistemas Microinformáticos y Redes",
+    template: "%s — David Lozada",
+  },
+  description:
+    "Portfolio de David Lozada, técnico en Sistemas Microinformáticos y Redes: proyectos web, sistemas y redes.",
 };
 
 export default function RootLayout({
@@ -19,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body className={fraunces.variable}>{children}</body>
+    <html lang="es" className={`${syncopate.variable} ${spaceMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
