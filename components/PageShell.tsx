@@ -16,7 +16,7 @@ export function PageShell({
     <div className="shell">
       <Background dim />
       <Link href="/" className="back-link">
-        {"// VOLVER_AL_SISTEMA"}
+        {"// VOLVER"}
       </Link>
       <main className="page">
         <p className="eyebrow">{`// ${eyebrow}`}</p>

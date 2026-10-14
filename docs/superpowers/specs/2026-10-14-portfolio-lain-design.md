@@ -48,7 +48,7 @@ La animación de grano se desactiva con `prefers-reduced-motion`.
 - `SideNav` — enlaces con icono SVG inline a las 4 páginas (izquierda).
 - `SocialNav` — iconos: GitHub, LinkedIn, Instagram, Gmail (derecha).
 - `Typewriter` — client component para el subtítulo.
-- `PageShell` — layout de páginas internas: enlace `// VOLVER_AL_SISTEMA`,
+- `PageShell` — layout de páginas internas: enlace `// VOLVER`,
   eyebrow, título Syncopate, subtítulo de terminal, contenido.
 
 En móvil (<720px) las navs del inicio pasan a una fila bajo el nombre.
