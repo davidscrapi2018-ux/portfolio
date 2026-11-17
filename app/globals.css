@@ -274,6 +274,7 @@ a:focus-visible {
 
 .back-link {
   position: absolute !important;
+  z-index: 2 !important;
   top: 2rem;
   left: clamp(1rem, 3vw, 2.75rem);
   font-size: 0.72rem;
@@ -595,4 +596,17 @@ a:focus-visible {
     animation: none !important;
     transition: none !important;
   }
+}
+
+.cv-tasks {
+  margin: 0.9rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: #b4b4b4;
+}
+
+.cv-tasks li {
+  padding-left: 0;
+  border-left: 0;
 }
